@@ -46,6 +46,23 @@ impl Board {
 	}
 	
 	pub fn is_over(&self) -> bool { self.black==0 || self.white==0}
+
+	pub fn to_grid(&self) -> [u8; 64] {
+		let mut grid = [0u8; 64];
+		for idx in 0..32 {
+			let bit = 1u64 << idx;
+			let row = idx / 4;
+			let col = if row % 2 ==0 {idx%4*2+1} else {idx%4*2};
+			let sq = col*8+row as usize;
+			if self.is_black(bit) {
+				if self.is_king(bit) {grid[sq] = 4;} else {[grid[sq] = 2];}
+			}
+			else if self.is_white(bit) {
+				if self.is_king(bit) {grid[sq] = 5;} else {[grid[sq] = 3];}
+			}
+		}
+		grid
+	}
 }
 
 impl Default for Board {

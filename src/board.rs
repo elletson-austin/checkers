@@ -53,12 +53,12 @@ impl Board {
 			let bit = 1u64 << idx;
 			let row = idx / 4;
 			let col = if row % 2 ==0 {idx%4*2+1} else {idx%4*2};
-			let sq = col*8+row as usize;
+			let sq = row * 8 + col;
 			if self.is_black(bit) {
-				if self.is_king(bit) {grid[sq] = 4;} else {[grid[sq] = 2];}
+				if self.is_king(bit) {grid[sq] = 4;} else {grid[sq] = 2;}
 			}
 			else if self.is_white(bit) {
-				if self.is_king(bit) {grid[sq] = 5;} else {[grid[sq] = 3];}
+				if self.is_king(bit) {grid[sq] = 5;} else {grid[sq] = 3;}
 			}
 		}
 		grid

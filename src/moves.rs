@@ -2,7 +2,7 @@ use crate::board::Board;
 
 const LEFT_EDGE:  u64 = 0x01010101;  // squares that can't move left  (0,8,16,24)
 const RIGHT_EDGE: u64 = 0x80808080;  // squares that can't move right (7,15,23,31)
-const EVEN_ROWS:  u64 = 0x0F0F0F0F;  // squares
+const EVEN_ROWS:  u64 = 0x0F0F0F0F;  
 const ODD_ROWS:   u64 = 0xF0F0F0F0;
 
 #[derive(PartialEq)]
